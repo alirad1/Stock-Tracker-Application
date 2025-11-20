@@ -37,3 +37,23 @@ def get_daily_percent_change(df, ticker):
         curr = last_two.iloc[1]
         return float(((curr - prev) / prev) * 100)
     return 0.0
+
+def get_total_percent_change(df, ticker):
+    # calc total percent change
+    if ('Close', ticker) in df.columns:
+        close_col = ('Close', ticker)
+    else:
+        close_col = 'Close' if 'Close' in df.columns else df.columns[0]
+    
+    first = df[close_col].iloc[0]
+    last = df[close_col].iloc[-1]
+    return float(((last - first) / first) * 100)
+
+def get_high_low_prices(df, ticker):
+    # get high and low prices
+    if ('Close', ticker) in df.columns:
+        close_col = ('Close', ticker)
+    else:
+        close_col = 'Close' if 'Close' in df.columns else df.columns[0]
+    
+    return float(df[close_col].max()), float(df[close_col].min())
