@@ -41,3 +41,30 @@ def plot_price_trend(metrics_list):
     plt.tight_layout()
     
     return fig
+
+
+def plot_performance_comparison(metrics_list):
+    # bar chart for total percent change
+    tickers = [m['ticker'] for m in metrics_list]
+    total_changes = [m['total_change'] for m in metrics_list]
+    
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    colors = ['green' if x >= 0 else 'red' for x in total_changes]
+    ax.bar(tickers, total_changes, color=colors, alpha=0.7, edgecolor='black', linewidth=1.2)
+    
+    # Add value labels
+    for i, (ticker, change) in enumerate(zip(tickers, total_changes)):
+        ax.text(i, change + (0.5 if change >= 0 else -1.5), 
+                f'{change:+.2f}%', 
+                ha='center', va='bottom' if change >= 0 else 'top',
+                fontsize=10, fontweight='bold')
+    
+    ax.axhline(y=0, color='black', linestyle='-', linewidth=0.8)
+    ax.set_title('total percent change comparison', fontsize=14, fontweight='bold')
+    ax.set_xlabel('stock ticker', fontsize=12)
+    ax.set_ylabel('total percent change (%)', fontsize=12)
+    ax.grid(True, alpha=0.3, linestyle='--', axis='y')
+    plt.tight_layout()
+    
+    return fig
