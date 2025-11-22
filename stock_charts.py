@@ -12,3 +12,32 @@ def get_close_column(df, ticker):
         return df['Close']
     else:
         return df.iloc[:, 0]
+
+
+def plot_price_trend(metrics_list):
+    # line chart for price over time
+    fig, ax = plt.subplots(figsize=(12, 7))
+    
+    colors = ['blue', 'red', 'green', 'orange', 'purple', 'brown', 'pink', 'gray']
+    
+    for i, metrics in enumerate(metrics_list):
+        ticker = metrics['ticker']
+        
+        if 'close_prices' in metrics:
+            close_prices = metrics['close_prices']
+        else:
+            close_prices = metrics['data']['Close']
+        
+        color = colors[i % len(colors)]
+        ax.plot(close_prices.index, close_prices.values, 
+                linewidth=2, label=ticker, color=color, marker='o', markersize=3, alpha=0.8)
+    
+    ax.set_title('stock price comparison', fontsize=14, fontweight='bold')
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Closing Price ($)', fontsize=12)
+    ax.legend(loc='best', fontsize=10)
+    ax.grid(True, alpha=0.3, linestyle='--')
+    plt.setp(ax.xaxis.get_majorticklabels(), rotation=45, ha='right')
+    plt.tight_layout()
+    
+    return fig
