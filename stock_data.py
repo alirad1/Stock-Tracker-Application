@@ -57,3 +57,44 @@ def get_high_low_prices(df, ticker):
         close_col = 'Close' if 'Close' in df.columns else df.columns[0]
     
     return float(df[close_col].max()), float(df[close_col].min())
+
+def calculate_metrics_for_all(all_stock_data, tickers_list):
+    # calc all metrics
+    all_metrics = []
+    
+    for ticker in tickers_list:
+        close_col = ('Close', ticker)
+        
+        if close_col in all_stock_data.columns:
+            close_prices = all_stock_data[close_col]
+            
+            # calc metrics
+            latest_price = float(close_prices.iloc[-1])
+            
+            # daily change
+            last_two = close_prices.tail(2)
+            if len(last_two) >= 2:
+                daily_change = ((last_two.iloc[1] - last_two.iloc[0]) / last_two.iloc[0]) * 100
+            else:
+                daily_change = 0.0
+            
+            # total change
+            first_close = close_prices.iloc[0]
+            last_close = close_prices.iloc[-1]
+            total_change = ((last_close - first_close) / first_close) * 100
+            
+            # high and low
+            highest = float(close_prices.max())
+            lowest = float(close_prices.min())
+            
+            # get ticker data
+            ticker_columns = [col for col in all_stock_data.columns if col[1] == ticker]
+            ticker_data = all_stock_data[ticker_columns].copy()
+            ticker_data.columns = [col[0] for col in ticker_columns]
+            
+            metrics = {'ticker': ticker, 'latest_price': latest_price, 'daily_change': daily_change, 'total_change': total_change, 'highest': highest, 'lowest': lowest, 'data': ticker_data, 'close_prices': close_prices}
+            all_metrics.append(metrics)
+        else:
+            print(f"Warning: Could not find data for {ticker}")
+    
+    return all_metrics
