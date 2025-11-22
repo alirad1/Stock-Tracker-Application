@@ -98,3 +98,30 @@ def calculate_metrics_for_all(all_stock_data, tickers_list):
             print(f"Warning: Could not find data for {ticker}")
     
     return all_metrics
+
+def create_metrics_dataframe(metrics_list):
+    # convert to dataframe
+    metrics_for_df = []
+    for m in metrics_list:
+        metrics_for_df.append({
+            'Ticker': m['ticker'],
+            'Latest Price ($)': m['latest_price'],
+            'Daily Change (%)': m['daily_change'],
+            'Total Change (%)': m['total_change'],
+            'Highest ($)': m['highest'],
+            'Lowest ($)': m['lowest']
+        })
+    return pd.DataFrame(metrics_for_df)
+
+def analyze_stock(ticker_symbol, start_date, end_date):
+    # get data and calc metrics for one ticker
+    stock_data = fetch_stock_data(ticker_symbol, start_date, end_date)
+    if stock_data is None:
+        return None
+    
+    latest_price = get_latest_close_price(stock_data, ticker_symbol)
+    daily_change = get_daily_percent_change(stock_data, ticker_symbol)
+    total_change = get_total_percent_change(stock_data, ticker_symbol)
+    highest, lowest = get_high_low_prices(stock_data, ticker_symbol)
+    
+    return {'ticker': ticker_symbol, 'latest_price': latest_price, 'daily_change': daily_change, 'total_change': total_change, 'highest': highest, 'lowest': lowest, 'data': stock_data}
