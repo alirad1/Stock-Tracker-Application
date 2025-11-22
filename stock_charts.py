@@ -68,3 +68,46 @@ def plot_performance_comparison(metrics_list):
     plt.tight_layout()
     
     return fig
+
+
+def plot_daily_change(df, ticker):
+    # bar chart for daily percent changes
+    close_prices = get_close_column(df, ticker)
+    daily_pct_change = close_prices.pct_change() * 100
+    daily_pct_change = daily_pct_change.dropna()
+    
+    fig, ax = plt.subplots(figsize=(10, 6))
+    
+    colors = ['green' if x >= 0 else 'red' for x in daily_pct_change.values]
+    ax.bar(daily_pct_change.index, daily_pct_change.values, 
+           color=colors, alpha=0.7, label=f'{ticker} Daily Change')
+    
+    ax.axhline(y=0, color='black', linestyle='-', linewidth=0.8)
+    ax.set_title(f'{ticker} - Daily Percent Change', fontsize=14, fontweight='bold')
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Daily Percent Change (%)', fontsize=12)
+    ax.legend(loc='best', fontsize=10)
+    ax.grid(True, alpha=0.3, linestyle='--', axis='y')
+    plt.setp(ax.xaxis.get_majorticklabels(), rotation=45, ha='right')
+    plt.tight_layout()
+    
+    return fig
+
+
+def plot_single_stock_price(df, ticker):
+    # line chart for one stock
+    close_prices = get_close_column(df, ticker)
+    
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.plot(close_prices.index, close_prices.values, 
+            linewidth=2, label=f'{ticker} Closing Price', color='blue')
+    
+    ax.set_title(f'{ticker} - Closing Price Over Time', fontsize=14, fontweight='bold')
+    ax.set_xlabel('Date', fontsize=12)
+    ax.set_ylabel('Closing Price ($)', fontsize=12)
+    ax.legend(loc='best', fontsize=10)
+    ax.grid(True, alpha=0.3, linestyle='--')
+    plt.setp(ax.xaxis.get_majorticklabels(), rotation=45, ha='right')
+    plt.tight_layout()
+    
+    return fig
