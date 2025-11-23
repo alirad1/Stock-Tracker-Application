@@ -188,3 +188,20 @@ if analyze_button:
             if bad_ticks:
                 st.warning(f"couldnt get data for: {', '.join(bad_ticks)}")
             
+            # cache results
+            summary = get_summary(all_metrics)
+            metrics_df = create_metrics_dataframe(all_metrics)
+            st.session_state.cached_metrics = all_metrics
+            st.session_state.cached_summary = summary
+            st.session_state.cached_metrics_df = metrics_df
+            
+            # show metrics
+            metrics_df_sorted = sort_df(metrics_df, sort_order)
+            st.markdown("<h2 style='text-align: center;'>performance metrics</h2>", unsafe_allow_html=True)
+            st.markdown(f"""<div style="background-color: {CURRENT_COLOR}; color: white; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">{summary}</div>""", unsafe_allow_html=True)
+            
+            st.markdown("<h3 style='text-align: center;'>metrics table</h3>", unsafe_allow_html=True)
+            styled_df = highlight_best(metrics_df_sorted)
+            st.dataframe(styled_df, use_container_width=True, hide_index=True)
+            color_name = st.session_state.selected_color.lower()
+            st.markdown(f"<p style='text-align: center; font-style: italic;'>(best performer highlighted in {color_name})</p>", unsafe_allow_html=True)
