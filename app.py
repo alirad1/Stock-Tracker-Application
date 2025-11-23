@@ -74,3 +74,19 @@ with col_color:
     if color_choice != st.session_state.selected_color:
         st.session_state.selected_color = color_choice
         st.rerun()
+
+# top controls
+col1, col2, col3, col4 = st.columns([4, 2, 2, 2])
+
+with col1:
+    stock_options = get_stock_options()
+    selected_stocks = st.multiselect("Select Stocks",options=stock_options,default=["Apple (AAPL)", "Microsoft (MSFT)", "Tesla (TSLA)"],label_visibility="collapsed",placeholder="Search and select stocks...")
+
+with col2:
+    date_range = st.selectbox("Date Range", ["30 days", "90 days", "6 months", "1 year"], index=2, label_visibility="collapsed")
+
+with col3:
+    sort_order = st.selectbox("Sort By", ["Ticker Name", "Latest Price", "Total Percent Change"], index=2, label_visibility="collapsed")
+
+with col4:
+    analyze_button = st.button("Analyze Stocks", type="primary", use_container_width=True)
