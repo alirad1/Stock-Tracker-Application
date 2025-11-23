@@ -143,3 +143,48 @@ def highlight_best(df):
         return [''] * len(row)
     
     return df.style.apply(highlight_row, axis=1)
+
+
+# main logic
+has_cache = 'cached_metrics' in st.session_state and 'cached_summary' in st.session_state
+
+if analyze_button:
+    if not selected_stocks:
+        st.error("need at least one stock")
+        st.stop()
+    
+    # get tickers
+    tickers_list = [extract_ticker(stock) for stock in selected_stocks if extract_ticker(stock)]
+    
+    if not tickers_list:
+        st.error("no valid tickers")
+        st.stop()
+    
+    # get dates
+    days_back = get_days(date_range)
+    end_date = datetime.now()
+    start_date = end_date - timedelta(days=days_back)
+    
+    with st.spinner("fetching data..."):
+        try:
+            # get data
+            all_stock_data = fetch_multiple_stocks(tickers_list, start_date, end_date)
+            
+            if all_stock_data.empty:
+                st.error("no data found")
+                st.stop()
+            
+            # calc metrics
+            all_metrics = calculate_metrics_for_all(all_stock_data, tickers_list)
+            
+            if not all_metrics:
+                st.error("cant calculate metrics")
+                st.stop()
+            
+            # check failed
+            good_ticks = [m['ticker'] for m in all_metrics]
+            bad_ticks = [t for t in tickers_list if t not in good_ticks]
+            
+            if bad_ticks:
+                st.warning(f"couldnt get data for: {', '.join(bad_ticks)}")
+            
