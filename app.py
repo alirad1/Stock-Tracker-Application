@@ -19,3 +19,41 @@ if 'selected_color' not in st.session_state:
 
 # get current color
 CURRENT_COLOR = COLOR_OPTIONS[st.session_state.selected_color]
+
+# css for colors
+st.markdown(f"""
+<style>
+    .stMultiSelect [data-baseweb="tag"] {{
+        background-color: {CURRENT_COLOR} !important;
+    }}
+    .stMultiSelect [data-baseweb="tag"] button {{
+        color: white !important;
+    }}
+    button[kind="primary"] {{
+        background-color: {CURRENT_COLOR} !important;
+        border-color: {CURRENT_COLOR} !important;
+    }}
+    button[kind="primary"]:hover {{
+        background-color: {CURRENT_COLOR} !important;
+        border-color: {CURRENT_COLOR} !important;
+        opacity: 0.9;
+    }}
+    div[data-testid="stSuccess"] {{
+        background-color: {CURRENT_COLOR} !important;
+        border-color: {CURRENT_COLOR} !important;
+    }}
+    div[data-testid="stSuccess"] > div {{
+        color: white !important;
+    }}
+    div[data-testid="stSuccess"] svg {{
+        color: white !important;
+    }}
+    div[data-baseweb="notification"] {{
+        background-color: {CURRENT_COLOR} !important;
+        border-color: {CURRENT_COLOR} !important;
+    }}
+    div[data-baseweb="notification"] > div {{
+        color: white !important;
+    }}
+</style>
+""", unsafe_allow_html=True)
