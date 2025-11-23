@@ -90,3 +90,56 @@ with col3:
 
 with col4:
     analyze_button = st.button("Analyze Stocks", type="primary", use_container_width=True)
+
+def get_days(range_str):
+    return {"30 days": 30, "90 days": 90, "6 months": 180, "1 year": 365}.get(range_str, 180)
+
+
+def fmt_date(date_obj):
+    return date_obj.strftime("%B %d, %Y")
+
+def get_summary(metrics_list):
+    if not metrics_list:
+        return "no data"
+    
+    best = max(metrics_list, key=lambda x: x['total_change'])
+    worst = min(metrics_list, key=lambda x: x['total_change'])
+    
+    if len(metrics_list) == 1:
+        return f"over the period {best['ticker']} had {best['total_change']:+.2f}% return"
+    
+    if best['ticker'] == worst['ticker']:
+        if best['total_change'] > 0:
+            return f"all positive. {best['ticker']} best with {best['total_change']:+.2f}%"
+        else:
+            return f"all negative. {best['ticker']} smallest drop with {best['total_change']:+.2f}%"
+    
+    return f"{best['ticker']} best with {best['total_change']:+.2f}%, {worst['ticker']} {'worst' if worst['total_change'] < 0 else 'lowest'} with {worst['total_change']:+.2f}%"
+
+
+def sort_df(df, sort_by):
+    # sort dataframe
+    sort_map = {
+        "Ticker Name": "Ticker",
+        "Latest Price": "Latest Price ($)",
+        "Total Percent Change": "Total Change (%)"
+    }
+    col = sort_map.get(sort_by, "Total Change (%)")
+    ascending = sort_by != "Total Percent Change"
+    return df.sort_values(by=col, ascending=ascending).reset_index(drop=True)
+
+
+def highlight_best(df):
+    # highlight best row
+    if "Total Change (%)" not in df.columns:
+        return df
+    
+    best_idx = df["Total Change (%)"].idxmax()
+    
+    def highlight_row(row):
+        if row.name == best_idx:
+            current_color = COLOR_OPTIONS[st.session_state.selected_color]
+            return [f'background-color: {current_color}; font-weight: bold'] * len(row)
+        return [''] * len(row)
+    
+    return df.style.apply(highlight_row, axis=1)
