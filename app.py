@@ -57,3 +57,20 @@ st.markdown(f"""
     }}
 </style>
 """, unsafe_allow_html=True)
+
+# title and color selector
+col_title, col_color = st.columns([3, 1])
+with col_title:
+    st.title("Stock Tracker - Ali Rad")
+with col_color:
+    st.write("")
+    st.write("")
+    color_choice = st.selectbox(
+        "Color",
+        options=list(COLOR_OPTIONS.keys()),
+        index=list(COLOR_OPTIONS.keys()).index(st.session_state.selected_color),
+        label_visibility="collapsed"
+    )
+    if color_choice != st.session_state.selected_color:
+        st.session_state.selected_color = color_choice
+        st.rerun()
