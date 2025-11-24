@@ -263,3 +263,73 @@ if analyze_button:
         except Exception as e:
             st.error(f"error: {str(e)}")
             st.success("check tickers and internet")
+
+elif has_cache:
+    # show cached results
+    all_metrics = st.session_state.cached_metrics
+    summary = st.session_state.cached_summary
+    metrics_df = st.session_state.cached_metrics_df
+    
+    # show metrics
+    metrics_df_sorted = sort_df(metrics_df, sort_order)
+    st.markdown("<h2 style='text-align: center;'>performance metrics</h2>", unsafe_allow_html=True)
+    st.markdown(f"""<div style="background-color: {CURRENT_COLOR}; color: white; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">{summary}</div>""", unsafe_allow_html=True)
+    st.markdown("<h3 style='text-align: center;'>metrics table</h3>", unsafe_allow_html=True)
+    styled_df = highlight_best(metrics_df_sorted)
+    st.dataframe(styled_df, use_container_width=True, hide_index=True)
+    color_name = st.session_state.selected_color.lower()
+    st.markdown(f"<p style='text-align: center; font-style: italic;'>(best performer highlighted in {color_name})</p>", unsafe_allow_html=True)
+    
+    # top 3 cards
+    sorted_met = sorted(all_metrics, key=lambda x: x['total_change'], reverse=True)
+    top_3 = sorted_met[:3]
+    
+    st.markdown("<h2 style='text-align: center;'>top 3 performers</h2>", unsafe_allow_html=True)
+    # center cards
+    e1, c1, c2, c3, e2 = st.columns([1, 1, 1, 1, 1])
+    
+    with c1:
+        if len(top_3) > 0:
+            st.subheader(top_3[0]['ticker'])
+            st.metric("Latest Price", f"${top_3[0]['latest_price']:.2f}")
+            st.metric("Daily Change", f"{top_3[0]['daily_change']:+.2f}%", delta=f"{top_3[0]['daily_change']:+.2f}%")
+            st.metric("Total Change", f"{top_3[0]['total_change']:+.2f}%", delta=f"{top_3[0]['total_change']:+.2f}%")
+            st.write(f"**High:** ${top_3[0]['highest']:.2f}")
+            st.write(f"**Low:** ${top_3[0]['lowest']:.2f}")
+    
+    with c2:
+        if len(top_3) > 1:
+            st.subheader(top_3[1]['ticker'])
+            st.metric("Latest Price", f"${top_3[1]['latest_price']:.2f}")
+            st.metric("Daily Change", f"{top_3[1]['daily_change']:+.2f}%", delta=f"{top_3[1]['daily_change']:+.2f}%")
+            st.metric("Total Change", f"{top_3[1]['total_change']:+.2f}%", delta=f"{top_3[1]['total_change']:+.2f}%")
+            st.write(f"**High:** ${top_3[1]['highest']:.2f}")
+            st.write(f"**Low:** ${top_3[1]['lowest']:.2f}")
+    
+    with c3:
+        if len(top_3) > 2:
+            st.subheader(top_3[2]['ticker'])
+            st.metric("Latest Price", f"${top_3[2]['latest_price']:.2f}")
+            st.metric("Daily Change", f"{top_3[2]['daily_change']:+.2f}%", delta=f"{top_3[2]['daily_change']:+.2f}%")
+            st.metric("Total Change", f"{top_3[2]['total_change']:+.2f}%", delta=f"{top_3[2]['total_change']:+.2f}%")
+            st.write(f"**High:** ${top_3[2]['highest']:.2f}")
+            st.write(f"**Low:** ${top_3[2]['lowest']:.2f}")
+    
+    # charts
+    chart1, chart2 = st.columns(2)
+    
+    with chart1:
+        st.markdown("<h3 style='text-align: center;'>price trend</h3>", unsafe_allow_html=True)
+        try:
+            fig1 = plot_price_trend(all_metrics)
+            st.pyplot(fig1)
+        except Exception as e:
+            st.error(f"error creating chart: {str(e)}")
+    
+    with chart2:
+        st.markdown("<h3 style='text-align: center;'>performance comparison</h3>", unsafe_allow_html=True)
+        try:
+            fig2 = plot_performance_comparison(all_metrics)
+            st.pyplot(fig2)
+        except Exception as e:
+            st.error(f"error creating chart: {str(e)}")
