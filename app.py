@@ -205,3 +205,38 @@ if analyze_button:
             st.dataframe(styled_df, use_container_width=True, hide_index=True)
             color_name = st.session_state.selected_color.lower()
             st.markdown(f"<p style='text-align: center; font-style: italic;'>(best performer highlighted in {color_name})</p>", unsafe_allow_html=True)
+            
+            # top 3 cards
+            sorted_met = sorted(all_metrics, key=lambda x: x['total_change'], reverse=True)
+            top_3 = sorted_met[:3]
+            
+            st.markdown("<h2 style='text-align: center;'>top 3 performers</h2>", unsafe_allow_html=True)
+            # center cards
+            e1, c1, c2, c3, e2 = st.columns([1, 1, 1, 1, 1])
+            
+            with c1:
+                if len(top_3) > 0:
+                    st.subheader(top_3[0]['ticker'])
+                    st.metric("Latest Price", f"${top_3[0]['latest_price']:.2f}")
+                    st.metric("Daily Change", f"{top_3[0]['daily_change']:+.2f}%", delta=f"{top_3[0]['daily_change']:+.2f}%")
+                    st.metric("Total Change", f"{top_3[0]['total_change']:+.2f}%", delta=f"{top_3[0]['total_change']:+.2f}%")
+                    st.write(f"**High:** ${top_3[0]['highest']:.2f}")
+                    st.write(f"**Low:** ${top_3[0]['lowest']:.2f}")
+            
+            with c2:
+                if len(top_3) > 1:
+                    st.subheader(top_3[1]['ticker'])
+                    st.metric("Latest Price", f"${top_3[1]['latest_price']:.2f}")
+                    st.metric("Daily Change", f"{top_3[1]['daily_change']:+.2f}%", delta=f"{top_3[1]['daily_change']:+.2f}%")
+                    st.metric("Total Change", f"{top_3[1]['total_change']:+.2f}%", delta=f"{top_3[1]['total_change']:+.2f}%")
+                    st.write(f"**High:** ${top_3[1]['highest']:.2f}")
+                    st.write(f"**Low:** ${top_3[1]['lowest']:.2f}")
+            
+            with c3:
+                if len(top_3) > 2:
+                    st.subheader(top_3[2]['ticker'])
+                    st.metric("Latest Price", f"${top_3[2]['latest_price']:.2f}")
+                    st.metric("Daily Change", f"{top_3[2]['daily_change']:+.2f}%", delta=f"{top_3[2]['daily_change']:+.2f}%")
+                    st.metric("Total Change", f"{top_3[2]['total_change']:+.2f}%", delta=f"{top_3[2]['total_change']:+.2f}%")
+                    st.write(f"**High:** ${top_3[2]['highest']:.2f}")
+                    st.write(f"**Low:** ${top_3[2]['lowest']:.2f}")
