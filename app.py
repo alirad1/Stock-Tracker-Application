@@ -333,3 +333,7 @@ elif has_cache:
             st.pyplot(fig2)
         except Exception as e:
             st.error(f"error creating chart: {str(e)}")
+
+else:
+    st.markdown("<h2 style='text-align: center;'>performance metrics</h2>", unsafe_allow_html=True)
+    st.markdown(f"""<div style="background-color: {CURRENT_COLOR}; color: white; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;"> venter tickers and click analyze </div>""", unsafe_allow_html=True)
