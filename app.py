@@ -240,3 +240,22 @@ if analyze_button:
                     st.metric("Total Change", f"{top_3[2]['total_change']:+.2f}%", delta=f"{top_3[2]['total_change']:+.2f}%")
                     st.write(f"**High:** ${top_3[2]['highest']:.2f}")
                     st.write(f"**Low:** ${top_3[2]['lowest']:.2f}")
+            
+            # charts
+            chart1, chart2 = st.columns(2)
+            
+            with chart1:
+                st.markdown("<h3 style='text-align: center;'>price trend</h3>", unsafe_allow_html=True)
+                try:
+                    fig1 = plot_price_trend(all_metrics)
+                    st.pyplot(fig1)
+                except Exception as e:
+                    st.error(f"error creating chart: {str(e)}")
+            
+            with chart2:
+                st.markdown("<h3 style='text-align: center;'>performance comparison</h3>", unsafe_allow_html=True)
+                try:
+                    fig2 = plot_performance_comparison(all_metrics)
+                    st.pyplot(fig2)
+                except Exception as e:
+                    st.error(f"error creating chart: {str(e)}")
