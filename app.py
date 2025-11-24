@@ -259,3 +259,7 @@ if analyze_button:
                     st.pyplot(fig2)
                 except Exception as e:
                     st.error(f"error creating chart: {str(e)}")
+            
+        except Exception as e:
+            st.error(f"error: {str(e)}")
+            st.success("check tickers and internet")
