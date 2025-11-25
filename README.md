@@ -22,3 +22,7 @@ A web app to track and compare stock performance using Python and Streamlit.
 ```bash
 pip install -r requirements.txt
 ```
+
+## Technologies
+
+- **yfinance** - Gets stock data from Yahoo Finance
