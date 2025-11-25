@@ -337,4 +337,4 @@ elif has_cache:
 else:
     st.markdown("<h2 style='text-align: center;'>performance metrics</h2>", unsafe_allow_html=True)
     st.markdown(f"""<div style="background-color: {CURRENT_COLOR}; color: white; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;"> venter tickers and click analyze </div>""", unsafe_allow_html=True)
-# session cache enabled
+# cached results path complete
