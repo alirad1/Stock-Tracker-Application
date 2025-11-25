@@ -17,12 +17,65 @@ A web app to track and compare stock performance using Python and Streamlit.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Technologies
+## How to run
 
-- **yfinance** - Gets stock data from Yahoo Finance
+```bash
+streamlit run app.py
+```
+
+Or if that doesn't work:
+
+```bash
+python -m streamlit run app.py
+```
+
+The app should open in your browser at `http://localhost:8501`
+
+## Features
+
+- Compare multiple stocks at once
+- See latest prices, daily changes, and total percent change
+- View price trends over time
+- See which stock performed best (highlighted in green)
+- Sortable metrics table
