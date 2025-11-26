@@ -79,3 +79,18 @@ The app should open in your browser at `http://localhost:8501`
 - View price trends over time
 - See which stock performed best (highlighted in green)
 - Sortable metrics table
+
+## Project files
+
+- `app.py` - Main Streamlit app
+- `stock_data.py` - Functions to fetch data and calculate metrics
+- `stock_charts.py` - Functions to create charts
+- `requirements.txt` - Required packages to run the program
+
+## Usage
+
+1. Enter ticker symbols separated by commas (e.g., "AAPL, MSFT, GOOGL")
+2. Choose a date range
+3. Click "Analyze Stocks"
+4. View the results!
+
