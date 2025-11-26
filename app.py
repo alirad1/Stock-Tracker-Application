@@ -150,7 +150,7 @@ has_cache = 'cached_metrics' in st.session_state and 'cached_summary' in st.sess
 
 if analyze_button:
     if not selected_stocks:
-        st.error("Please select at least one stock")
+        st.error("need at least one stock")
         st.stop()
     
     # get tickers
