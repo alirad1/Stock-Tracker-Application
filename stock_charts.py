@@ -32,7 +32,7 @@ def plot_price_trend(metrics_list):
         ax.plot(close_prices.index, close_prices.values, 
                 linewidth=2, label=ticker, color=color, marker='o', markersize=3, alpha=0.8)
     
-    ax.set_title('Stock Price Comparison', fontsize=14, fontweight='bold')
+    ax.set_title('stock price comparison', fontsize=14, fontweight='bold')
     ax.set_xlabel('Date', fontsize=12)
     ax.set_ylabel('Closing Price ($)', fontsize=12)
     ax.legend(loc='best', fontsize=10)
